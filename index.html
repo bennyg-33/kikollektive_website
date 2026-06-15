@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KiKollektive | Live Music</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Global Navigation -->
+    <nav class="navbar">
+        <div class="logo">KiKollektive</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About the Band</a></li>
+            <li><a href="pricing.html">Packages & Pricing</a></li>
+            <li><a href="media.html">Media</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>KiKollektive</h1>
+            <p>Live jazz, funk, and dynamic instrumentation for the North Bay and beyond.</p>
+            <a href="media.html" class="btn-primary">Watch & Listen</a>
+        </div>
+    </header>
+
+    <!-- Featured Audio/Video Section -->
+    <section class="demo-section">
+        <h2>Latest Sounds</h2>
+        <div class="media-container">
+            <!-- This is where we will embed your SoundCloud or YouTube iFrames -->
+            <div class="media-placeholder">
+                <p>[ Embed Latest Live Set Here ]</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Footer & Netlify Contact Form -->
+    <footer id="contact" class="contact-footer">
+        <h2>Book KiKollektive</h2>
+        <p>Reach out to discuss pricing, availability, and instrumentation for your event.</p>
+        
+        <form name="booking" method="POST" data-netlify="true" class="contact-form">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Event Details</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Send Message</button>
+        </form>
+    </footer>
+
+</body>
+</html>
