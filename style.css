@@ -131,3 +131,104 @@ section, footer {
     outline: none;
     border-color: var(--accent-color);
 }
+
+/* --- Pricing Section --- */
+.pricing-section {
+    padding: 4rem 5%;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto 4rem auto;
+}
+
+.pricing-card {
+    background-color: #1a1a1a;
+    padding: 3rem 2rem;
+    border-radius: 8px;
+    text-align: center;
+    position: relative;
+    border: 1px solid #333;
+}
+
+.pricing-card.featured-card {
+    border: 2px solid var(--accent-color);
+    transform: scale(1.02);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.featured-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--accent-color);
+    color: var(--bg-dark);
+    padding: 0.5rem 1rem;
+    font-weight: bold;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.pricing-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.pricing-card .price {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+.features-list {
+    list-style: none;
+    margin: 2rem 0;
+    text-align: left;
+}
+
+.features-list li {
+    margin-bottom: 0.8rem;
+    padding-left: 1.5rem;
+    position: relative;
+    color: #ccc;
+}
+
+.features-list li::before {
+    content: "✓";
+    color: var(--accent-color);
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+/* --- Add-ons Section --- */
+.addons-section {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;
+    background-color: #111;
+    padding: 2rem;
+    border-left: 4px solid var(--accent-color);
+}
+
+.addons-section h2 {
+    margin-bottom: 1rem;
+}
+
+.addons-list {
+    list-style: none;
+}
+
+.addons-list li {
+    margin-bottom: 1rem;
+    color: #ccc;
+}
+
+.addons-list strong {
+    color: var(--text-light);
+}

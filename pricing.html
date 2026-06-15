@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packages & Pricing | KiKollektive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Global Navigation -->
+    <nav class="navbar">
+        <div class="logo">KiKollektive</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About the Band</a></li>
+            <li><a href="pricing.html">Packages & Pricing</a></li>
+            <li><a href="media.html">Media</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Pricing Header -->
+    <header class="page-header">
+        <h1>Packages & Pricing</h1>
+        <p>Flexible lineups tailored to the size and energy of your event.</p>
+    </header>
+
+    <!-- Pricing Tiers Section -->
+    <section class="pricing-section">
+        <div class="pricing-grid">
+            
+            <!-- Tier 1 -->
+            <div class="pricing-card">
+                <h3>The Intimate Trio</h3>
+                <div class="price">Starting at $[X]</div>
+                <p>Perfect for cocktail hours, small private dinners, and background ambiance.</p>
+                <ul class="features-list">
+                    <li>3 Musicians (e.g., Vocals, Guitar, Bass)</li>
+                    <li>Up to 2 hours of live music</li>
+                    <li>Atmospheric jazz & light soul</li>
+                    <li>Small footprint</li>
+                </ul>
+                <a href="#contact" class="btn-primary">Inquire Now</a>
+            </div>
+
+            <!-- Tier 2 -->
+            <div class="pricing-card featured-card">
+                <div class="featured-badge">Most Popular</div>
+                <h3>The Core Groove</h3>
+                <div class="price">Starting at $[X]</div>
+                <p>The standard setup for private parties and events that need a solid backbeat.</p>
+                <ul class="features-list">
+                    <li>4 Musicians (Vocals, Drums, Bass, Guitar)</li>
+                    <li>Up to 3 hours of live music</li>
+                    <li>Upbeat funk & jazz standards</li>
+                    <li>Standard PA system included</li>
+                </ul>
+                <a href="#contact" class="btn-primary">Inquire Now</a>
+            </div>
+
+            <!-- Tier 3 -->
+            <div class="pricing-card">
+                <h3>The Full Kollektive</h3>
+                <div class="price">Starting at $[X]</div>
+                <p>Our premium six-piece lineup featuring the full horn section for maximum energy.</p>
+                <ul class="features-list">
+                    <li>All 6 Musicians</li>
+                    <li>Up to 4 hours of live music</li>
+                    <li>High-energy funk, soul & dance</li>
+                    <li>Full PA & basic stage lighting</li>
+                </ul>
+                <a href="#contact" class="btn-primary">Inquire Now</a>
+            </div>
+
+        </div>
+
+        <!-- Add-ons / Customization -->
+        <div class="addons-section">
+            <h2>Custom Add-Ons</h2>
+            <p>Need something specific? We offer additional services to make your event perfect:</p>
+            <ul class="addons-list">
+                <li><strong>Custom Song Requests:</strong> We will learn and arrange a specific song for your first dance or special moment.</li>
+                <li><strong>Extended PA / MC Services:</strong> Use of our microphones for your speeches and announcements.</li>
+                <li><strong>Travel:</strong> We are based in the Bay Area but are available for travel outside the region.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Global Footer & Netlify Contact Form -->
+    <footer id="contact" class="contact-footer">
+        <h2>Book KiKollektive</h2>
+        <p>Reach out to discuss pricing, availability, and instrumentation for your event.</p>
+        
+        <form name="booking" method="POST" data-netlify="true" class="contact-form">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Event Details</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Send Message</button>
+        </form>
+    </footer>
+
+</body>
+</html>
