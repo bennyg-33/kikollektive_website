@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About the Band | KiKollektive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Global Navigation -->
+    <nav class="navbar">
+        <div class="logo">KiKollektive</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About the Band</a></li>
+            <li><a href="pricing.html">Packages & Pricing</a></li>
+            <li><a href="media.html">Media</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- About Header -->
+    <header class="page-header">
+        <h1>Meet KiKollektive</h1>
+        <p>The musicians behind the sound.</p>
+    </header>
+
+    <!-- Bios Section -->
+    <section class="about-section">
+        <div class="bio-grid">
+            
+            <!-- Kiko's Bio -->
+            <div class="bio-card">
+                <h3>Kiko</h3>
+                <h4>Lead Vocalist</h4>
+                <p>Driving the melodic front of the collective, Kiko shapes the combo's sound and vocal arrangements. [ Add Kiko's musical background, stylistic influences, and history here. ]</p>
+            </div>
+
+            <!-- Ben's Bio -->
+            <div class="bio-card">
+                <h3>Ben Moore</h3>
+                <h4>Horns</h4>
+                <p>Bringing a dynamic layer to KiKollektive's brass and woodwind section, Ben performs on tenor, alto, and soprano saxophones, as well as flute and the EWI. [ Add a sentence here about your stylistic approach or background. ]</p>
+            </div>
+
+            <!-- Martin's Bio -->
+            <div class="bio-card">
+                <h3>Martin</h3>
+                <h4>Trumpet</h4>
+                <p>Rounding out the horn section alongside Ben, Martin provides the punch and brilliance that defines the collective's brass sound. [ Add Martin's musical background, stylistic influences, and history here. ]</p>
+            </div>
+
+            <!-- Zoltan's Bio -->
+            <div class="bio-card">
+                <h3>Zoltan</h3>
+                <h4>Guitar</h4>
+                <p>[ Add Zoltan's musical background, stylistic influences, and history here. ]</p>
+            </div>
+
+            <!-- Emil's Bio -->
+            <div class="bio-card">
+                <h3>Emil</h3>
+                <h4>Bass</h4>
+                <p>[ Add Emil's musical background, stylistic influences, and history here. ]</p>
+            </div>
+
+            <!-- Michael's Bio -->
+            <div class="bio-card">
+                <h3>Michael</h3>
+                <h4>Drums & Percussion</h4>
+                <p>The rhythmic engine of the band. [ Add Michael's musical background, stylistic influences, and history here. ]</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Global Footer & Netlify Contact Form -->
+    <footer id="contact" class="contact-footer">
+        <h2>Book KiKollektive</h2>
+        <p>Reach out to discuss pricing, availability, and instrumentation for your event.</p>
+        
+        <form name="booking" method="POST" data-netlify="true" class="contact-form">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Event Details</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Send Message</button>
+        </form>
+    </footer>
+
+</body>
+</html>
