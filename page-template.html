@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 1. Update page title and description -->
+  <title>Page Title | KiKollektive</title>
+  <meta name="description" content="KiKollektive — Live jazz and funk from the San Francisco Bay Area.">
+  <link rel="icon" type="image/png" href="assets/images/logo-mark.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- Modular Site Config & Shared Components -->
+  <script src="js/site-config.js" defer></script>
+  <script src="js/components.js" defer></script>
+</head>
+<body>
+
+  <!-- 2. Set `current` to match the `id` you add in js/site-config.js -->
+  <site-header current="page-id"></site-header>
+
+  <main>
+    <header class="page-header">
+      <div class="container">
+        <span class="eyebrow">Section Eyebrow</span>
+        <h1 class="page-header__title">Page Title</h1>
+        <p class="section-lead">Short introduction for this page.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <!-- 3. Add your page content here -->
+        <p class="section-lead">Replace this placeholder with your page content (shows, music embeds, bios, booking info, etc.).</p>
+      </div>
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+
+</body>
+</html>

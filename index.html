@@ -1,66 +1,160 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KiKollektive | Live Music</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KiKollektive | Live Jazz &amp; Funk</title>
+  <meta name="description" content="KiKollektive — six-piece live jazz and funk band based in the San Francisco Bay Area. Pre-save our new album Konvergence, releasing December 23, 2026.">
+  <link rel="icon" type="image/png" href="assets/images/logo-mark.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- Modular Site Config & Shared Components -->
+  <script src="js/site-config.js" defer></script>
+  <script src="js/components.js" defer></script>
 </head>
 <body>
 
-    <!-- Global Navigation -->
-    <nav class="navbar">
-        <div class="logo">KiKollektive</div>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About the Band</a></li>
-            <li><a href="pricing.html">Packages & Pricing</a></li>
-            <li><a href="media.html">Media</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+  <!-- Shared Global Header (managed in js/site-config.js) -->
+  <site-header current="home"></site-header>
 
-<!-- Hero Section -->
-    <header class="hero">
-        <div class="hero-content">
-            <h1>KiKollektive</h1>
-            <p>Live jazz, funk, and dynamic instrumentation for the Bay Area and beyond.</p>
-            <a href="media.html" class="btn-primary">Watch & Listen</a>
-        </div>
-    </header>
-
-    <!-- Featured Audio/Video Section -->
-    <section class="demo-section">
-        <h2>Latest Sounds</h2>
-        <div class="media-container">
-            <!-- This is where we will embed your SoundCloud or YouTube iFrames -->
-            <div class="media-placeholder">
-                <p>[ Embed Latest Live Set Here ]</p>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__layout">
+          <div class="hero__content">
+            <span class="eyebrow">San Francisco Bay Area &middot; Live Jazz &plus; R&B</span>
+            <h1 class="hero__title">
+              <img class="hero__wordmark" src="assets/images/wordmark.png" alt="KiKollektive">
+            </h1>
+            <p class="hero__subtitle">
+              Blending the warmth of classic jazz with the undeniable pulse of modern R&B.
+            </p>
+            <div class="hero__actions">
+              <a href="#featured" class="btn btn--primary">New Album: Konvergence</a>
+              <a href="#mailing-list" class="btn btn--ghost">Join the Mailing List</a>
             </div>
+          </div>
+
+          <div class="hero__emblem" aria-hidden="true">
+            <img src="assets/images/logo-mark.png" alt="">
+          </div>
         </div>
+
+        <div class="hero__meta">
+          <div class="hero__meta-item">
+            <strong>The Band</strong>
+            Vocals, Horns &amp; Rhythm
+          </div>
+          <div class="hero__meta-item">
+            <strong>Available For</strong>
+            Corporate Events, Festivals &amp; Private Gatherings
+          </div>
+          <div class="hero__meta-item">
+            <strong>New Release</strong>
+            <em>Konvergence</em> &mdash; Out December 23, 2026
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Global Footer & Netlify Contact Form -->
-    <footer id="contact" class="contact-footer">
-        <h2>Book KiKollektive</h2>
-        <p>Reach out to discuss pricing, availability, and instrumentation for your event.</p>
-        
-        <form name="booking" method="POST" data-netlify="true" class="contact-form">
-            <div class="form-group">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" required>
+    <!-- Featured Release / Event Spotlight (managed in js/site-config.js) -->
+    <section id="featured" class="section section--bordered">
+      <div class="container">
+        <featured-spotlight></featured-spotlight>
+      </div>
+    </section>
+
+    <!-- Mailing List Section (Netlify Forms Ready) -->
+    <section id="mailing-list" class="section section--bordered">
+      <div class="container container--narrow">
+        <div class="mailing-card">
+          <span class="eyebrow">Stay in the Loop</span>
+          <h2 class="section-heading">Join the Mailing List</h2>
+          <p class="section-lead">
+            Be the first to hear about Bay Area gigs, new recordings, and special sets.
+          </p>
+
+          <!-- Static HTML form attributes ensure Netlify detects the form at build time -->
+          <form
+            name="mailing-list"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            class="mailing-form"
+          >
+            <input type="hidden" name="form-name" value="mailing-list">
+            <p class="sr-only">
+              <label>Don't fill this out if you're human: <input name="bot-field"></label>
+            </p>
+
+            <div class="mailing-form__row">
+              <div class="form-field">
+                <label for="subscriber-name">First Name <span style="font-weight:400; text-transform:none; letter-spacing:0;">(optional)</span></label>
+                <input
+                  type="text"
+                  id="subscriber-name"
+                  name="name"
+                  placeholder="Your name"
+                  autocomplete="given-name"
+                >
+              </div>
+              <div class="form-field">
+                <label for="subscriber-email">Email Address</label>
+                <input
+                  type="email"
+                  id="subscriber-email"
+                  name="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                >
+              </div>
             </div>
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
+
+            <div class="mailing-form__footer">
+              <button type="submit" class="btn btn--primary">Join the List</button>
+              <span class="mailing-form__note">Unsubscribe anytime. We respect your inbox.</span>
             </div>
-            <div class="form-group">
-                <label for="message">Event Details</label>
-                <textarea id="message" name="message" rows="4" required></textarea>
-            </div>
-            <button type="submit" class="btn-primary">Send Message</button>
-        </form>
-    </footer>
+
+            <div class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Media Section (populated from js/site-config.js) -->
+    <section id="connect" class="section section--bordered">
+      <div class="container">
+        <span class="eyebrow">Connect</span>
+        <h2 class="section-heading">Follow KiKollektive</h2>
+        <p class="section-lead">
+          Catch rehearsal clips, behind-the-scenes studio moments, and live show announcements on our social pages.
+        </p>
+
+        <social-links variant="cards"></social-links>
+      </div>
+    </section>
+
+    <!-- One-Photo Gallery Teaser (full gallery on gallery.html) -->
+    <section id="gallery" class="section section--bordered">
+      <div class="container">
+        <media-gallery variant="teaser"></media-gallery>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Global Footer (managed in js/site-config.js) -->
+  <site-footer></site-footer>
 
 </body>
 </html>

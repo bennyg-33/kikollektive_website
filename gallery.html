@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | KiKollektive</title>
+  <meta name="description" content="Studio session and live performance photos from KiKollektive, a Bay Area jazz and funk collective.">
+  <link rel="icon" type="image/png" href="assets/images/logo-mark.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- Modular Site Config & Shared Components -->
+  <script src="js/site-config.js" defer></script>
+  <script src="js/components.js" defer></script>
+</head>
+<body>
+
+  <!-- Shared Global Header (managed in js/site-config.js) -->
+  <site-header current="gallery"></site-header>
+
+  <main>
+    <header class="page-header">
+      <div class="container">
+        <span class="eyebrow">Gallery</span>
+        <h1 class="page-header__title">Snapshots &amp; Sessions</h1>
+        <p class="section-lead">
+          Band portraits, studio sessions, and live moments. Click any photo to view full size.
+        </p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <media-gallery></media-gallery>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Global Footer (managed in js/site-config.js) -->
+  <site-footer></site-footer>
+
+</body>
+</html>
