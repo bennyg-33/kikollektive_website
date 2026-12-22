@@ -56,6 +56,10 @@
         <line x1="18" y1="6" x2="6" y2="18"></line>
         <line x1="6" y1="6" x2="18" y2="18"></line>
       </svg>`,
+    play: `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+      </svg>`,
     menu: `
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <line x1="3" y1="7" x2="21" y2="7"></line>
@@ -144,6 +148,8 @@
 
       const today = getLocalIsoDate();
 
+      this._videos = [];
+
       const cards = activeItems
         .map((item) => {
           const isUpcoming = Boolean(item.date && today < item.date);
@@ -164,6 +170,20 @@
                  ${ICONS.external}
                </a>`
             : "";
+
+          const video = item.video;
+          const hasVideo = Boolean(video && (video.src || video.embedUrl));
+          let videoBtnMarkup = "";
+
+          if (hasVideo) {
+            const videoIdx = this._videos.length;
+            const labelText = video.label || video.eyebrow || "Sneak Peek";
+            this._videos.push({ ...video, itemTitle: item.title, labelText });
+            videoBtnMarkup = `<button type="button" class="btn btn--ghost spotlight-video-trigger" data-video-index="${videoIdx}">
+                 ${ICONS.play}
+                 ${labelText}
+               </button>`;
+          }
 
           const artworkMarkup = item.image
             ? hasUrl
@@ -187,6 +207,7 @@
                 <p class="spotlight-card__desc">${item.description || ""}</p>
                 <div class="spotlight-card__actions">
                   ${ctaMarkup}
+                  ${videoBtnMarkup}
                 </div>
               </div>
             </article>
@@ -194,7 +215,124 @@
         })
         .join("");
 
-      this.innerHTML = `<div class="spotlight-stack">${cards}</div>`;
+      const modalMarkup = this._videos.length
+        ? `<div class="video-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Video preview">
+             <button type="button" class="lightbox__close video-modal__close" aria-label="Close video preview">${ICONS.close}</button>
+             <div class="video-modal__content">
+               <div class="video-modal__header">
+                 <span class="video-modal__label"></span>
+               </div>
+               <div class="video-modal__frame"></div>
+             </div>
+           </div>`
+        : "";
+
+      this.innerHTML = `<div class="spotlight-stack">${cards}</div>${modalMarkup}`;
+
+      if (this._videos.length) {
+        this._bindVideoModal();
+      }
+    }
+
+    disconnectedCallback() {
+      if (this._videoKeyHandler) {
+        document.removeEventListener("keydown", this._videoKeyHandler);
+      }
+      if (this._closeTimer) {
+        clearTimeout(this._closeTimer);
+      }
+    }
+
+    _bindVideoModal() {
+      const modal = this.querySelector(".video-modal");
+      const closeBtn = this.querySelector(".video-modal__close");
+      if (!modal) return;
+
+      this.querySelectorAll(".spotlight-video-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-video-index"), 10);
+          this._openVideoModal(idx);
+        });
+      });
+
+      if (closeBtn) closeBtn.addEventListener("click", () => this._closeVideoModal());
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) this._closeVideoModal();
+      });
+
+      this._videoKeyHandler = (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+          this._closeVideoModal();
+        }
+      };
+      document.addEventListener("keydown", this._videoKeyHandler);
+    }
+
+    _openVideoModal(index) {
+      const video = this._videos[index];
+      const modal = this.querySelector(".video-modal");
+      const frame = this.querySelector(".video-modal__frame");
+      const labelEl = this.querySelector(".video-modal__label");
+      if (!video || !modal || !frame) return;
+
+      if (this._closeTimer) {
+        clearTimeout(this._closeTimer);
+        this._closeTimer = null;
+      }
+
+      const isVertical = video.aspect === "9:16";
+      frame.className = `video-modal__frame ${isVertical ? "video-modal__frame--vertical" : "video-modal__frame--landscape"}`;
+
+      if (labelEl) {
+        const heading = video.title || video.itemTitle;
+        labelEl.textContent = heading
+          ? `${heading} · ${video.labelText}`
+          : video.labelText;
+      }
+
+      frame.innerHTML = video.embedUrl
+        ? `<iframe
+             src="${video.embedUrl}"
+             title="${video.title || video.labelText}"
+             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+             allowfullscreen
+           ></iframe>`
+        : `<video
+             controls
+             autoplay
+             playsinline${video.poster ? `
+             poster="${video.poster}"` : ""}
+             aria-label="${video.title || video.labelText}"
+           >
+             <source src="${video.src}" type="video/mp4">
+             Your browser does not support HTML5 video.
+           </video>`;
+
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      requestAnimationFrame(() => {
+        modal.classList.add("is-open");
+      });
+    }
+
+    _closeVideoModal() {
+      const modal = this.querySelector(".video-modal");
+      const frame = this.querySelector(".video-modal__frame");
+      if (!modal || !modal.classList.contains("is-open")) return;
+
+      const activeVideo = frame && frame.querySelector("video");
+      if (activeVideo) activeVideo.pause();
+
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+
+      this._closeTimer = setTimeout(() => {
+        if (!modal.classList.contains("is-open")) {
+          if (frame) frame.innerHTML = "";
+          document.body.style.overflow = "";
+        }
+        this._closeTimer = null;
+      }, 450);
     }
   }
 

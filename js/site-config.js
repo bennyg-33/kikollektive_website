@@ -56,7 +56,17 @@ window.SITE_CONFIG = {
       imageAlt: "KiKollektive — Konvergence album artwork",
       ctaLabelPre: "Pre-Save Konvergence",
       ctaLabelLive: "Listen to Konvergence",
-      ctaUrl: "https://distrokid.com/hyperfollow/kikollektive/konvergence-2"
+      ctaUrl: "https://distrokid.com/hyperfollow/kikollektive/konvergence-2",
+      video: {
+        title: "Mister Magic",
+        label: "Sneak Peek",
+        src: "assets/video/mr-magic-solo-intro.mp4",
+        poster: "assets/video/mr-magic-solo-intro-poster.jpg",
+        aspect: "9:16"
+        // For future YouTube/Vimeo embeds, use `embedUrl` instead of `src`:
+        // embedUrl: "https://www.youtube.com/embed/VIDEO_ID",
+        // aspect: "16:9"
+      }
     }
     // Example future highlight — copy and set active: true when needed:
     // {
