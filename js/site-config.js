@@ -51,7 +51,7 @@ window.SITE_CONFIG = {
       date: "2026-12-23",
       dateLabel: "December 23, 2026",
       description:
-        "Our new album Konvergence arrives December 23rd. We explore R&B/soul, bossa nova, and funk through the lense of jazz.",
+        "Our new album Konvergence arrives December 23rd. We explore R&B/soul, bossa nova, and funk through the lens of jazz.",
       image: "assets/images/konvergence-cover.png",
       imageAlt: "KiKollektive — Konvergence album artwork",
       ctaLabelPre: "Pre-Save Konvergence",
